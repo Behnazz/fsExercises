@@ -1,0 +1,20 @@
+{
+  "name": "fsexercises",
+  "version": "1.0.0",
+  "description": "Exercises of this page https://fullstackopen.com/",
+  "homepage": "https://github.com/Behnazz/fsExercises#readme",
+  "bugs": {
+    "url": "https://github.com/Behnazz/fsExercises/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Behnazz/fsExercises.git"
+  },
+  "license": "MIT",
+  "author": "Behnaz",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
