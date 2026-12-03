@@ -49,7 +49,10 @@ const App = () => {
       <Button onClick={handleNeutralClick} text='neutral' />
       <Button onClick={handleBadClick} text='bad' />
       <h2>Statistics</h2>
-      <Statistics good={good} neutral={neutral} bad={bad} total={total} />
+      {total === 0 && <p>No feedback given</p>}
+      {total > 0 && (
+        <Statistics good={good} neutral={neutral} bad={bad} total={total} />
+      )}
     </div>
   );
 };
