@@ -1,80 +1,39 @@
-const course = {
-  name: 'Half Stack application development',
-  parts: [
-    {
-      name: 'Fundamentals of React',
-      exercises: 10,
-    },
+import { use, useState } from 'react';
 
-    {
-      name: 'Using props to pass data',
-      exercises: 7,
-    },
-
-    {
-      name: 'State of a component',
-      exercises: 14,
-    },
-  ],
-};
-
-const Header = (props) => {
-  return (
-    <div>
-      <h1>{props.course.name}</h1>
-    </div>
-  );
-};
-
-const Part = (props) => {
-  console.log(props, '___part');
-  return (
-    <p>
-      {props.parts.name}: {props.parts.exercises}
-    </p>
-  );
-};
-
-const Content = (props) => {
-  console.log(props, '___course');
-  return (
-    <>
-      <Part
-        parts={props.course.parts[0]}
-        exercises={props.course.parts[0].exercises}
-      />
-      <Part
-        parts={props.course.parts[1]}
-        exercises={props.course.parts[1].exercises}
-      />
-      <Part
-        parts={props.course.parts[2]}
-        exercises={props.course.parts[2].exercises}
-      />
-    </>
-  );
-};
-
-const Total = (props) => {
-  return (
-    <div>
-      <p>
-        {' '}
-        Total exercises:{' '}
-        {props.course.parts[0].exercises +
-          props.course.parts[1].exercises +
-          props.course.parts[2].exercises}{' '}
-      </p>
-    </div>
-  );
-};
+const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>;
 
 const App = () => {
+  const [good, setGood] = useState(0);
+  const [neutral, setNeutral] = useState(0);
+  const [bad, setBad] = useState(0);
+
+  const handleGoodClick = () => {
+    const updateGood = good + 1;
+    setGood(updateGood);
+  };
+
+  const handleNeutralClick = () => {
+    console.log('neutral before', neutral);
+    const updateNeutral = neutral + 1;
+    console.log('neutral after', updateNeutral);
+    setNeutral(updateNeutral);
+  };
+
+  const handleBadClick = () => {
+    const updateBad = bad + 1;
+    setBad(updateBad);
+  };
+
   return (
     <div>
-      <Header course={course} />
-      <Content course={course} />
-      <Total course={course} />
+      <h1>Give feedback </h1>
+      <Button onClick={handleGoodClick} text='good' />
+      <Button onClick={handleNeutralClick} text='neutral' />
+      <Button onClick={handleBadClick} text='bad' />
+      <h2>Statistics</h2>
+      <p>good {good}</p>
+      <p>neutral {neutral}</p>
+      <p>bad {bad}</p>
     </div>
   );
 };
