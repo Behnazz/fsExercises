@@ -6,9 +6,14 @@ const Statistics = (props) => {
   const { text, value } = props;
   return (
     <div>
-      <p>
-        {text} {value}
-      </p>
+      <table>
+        <tbody>
+          <tr>
+            <td>{text}</td>
+            <td>{value}</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   );
 };
@@ -55,11 +60,11 @@ const App = () => {
           <Statistics text='all' value={total} />
           <Statistics
             text='average'
-            value={total === 0 ? 0 : (good - bad) / total}
+            value={total === 0 ? 0 : ((good - bad) / total).toFixed(2)}
           />
           <Statistics
             text='positive'
-            value={total === 0 ? 0 : (good / total) * 100}
+            value={total === 0 ? 0 : ((good / total) * 100).toFixed(2) + '%'}
           />
         </>
       )}
