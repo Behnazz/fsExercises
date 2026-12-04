@@ -3,15 +3,12 @@ import { use, useState } from 'react';
 const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>;
 
 const Statistics = (props) => {
-  const { good, neutral, bad, total } = props;
+  const { text, value } = props;
   return (
     <div>
-      <p>good {good}</p>
-      <p>neutral {neutral}</p>
-      <p>bad {bad}</p>
-      <p> all {total}</p>
-      <p> average {total === 0 ? 0 : (good - bad) / total} </p>
-      <p> positive {total === 0 ? 0 : (good / total) * 100} %</p>
+      <p>
+        {text} {value}
+      </p>
     </div>
   );
 };
@@ -51,7 +48,20 @@ const App = () => {
       <h2>Statistics</h2>
       {total === 0 && <p>No feedback given</p>}
       {total > 0 && (
-        <Statistics good={good} neutral={neutral} bad={bad} total={total} />
+        <>
+          <Statistics text='good' value={good} />
+          <Statistics text='neutral' value={neutral} />
+          <Statistics text='bad' value={bad} />
+          <Statistics text='all' value={total} />
+          <Statistics
+            text='average'
+            value={total === 0 ? 0 : (good - bad) / total}
+          />
+          <Statistics
+            text='positive'
+            value={total === 0 ? 0 : (good / total) * 100}
+          />
+        </>
       )}
     </div>
   );
