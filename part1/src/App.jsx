@@ -1,73 +1,29 @@
 import { use, useState } from 'react';
-
-const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>;
-
-const Statistics = (props) => {
-  const { text, value } = props;
-  return (
-    <div>
-      <table>
-        <tbody>
-          <tr>
-            <td>{text}</td>
-            <td>{value}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  );
-};
-
 const App = () => {
-  const [good, setGood] = useState(0);
-  const [neutral, setNeutral] = useState(0);
-  const [bad, setBad] = useState(0);
-  const [total, setTotal] = useState(0);
+  const anecdotes = [
+    'If it hurts, do it more often.',
+    'Adding manpower to a late software project makes it later!',
+    'The first 90 percent of the code accounts for the first 90 percent of the development time...The remaining 10 percent of the code accounts for the other 90 percent of the development time.',
+    'Any fool can write code that a computer can understand. Good programmers write code that humans can understand.',
+    'Premature optimization is the root of all evil.',
+    'Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.',
+    'Programming without an extremely heavy use of console.log is same as if a doctor would refuse to use x-rays or blood tests when diagnosing patients.',
+    'The only way to go fast, is to go well.',
+  ];
 
-  const handleGoodClick = () => {
-    const updateGood = good + 1;
-    setGood(updateGood);
-    setTotal(updateGood + neutral + bad);
-  };
+  const [selected, setSelected] = useState(0);
 
-  const handleNeutralClick = () => {
-    console.log('neutral before', neutral);
-    const updateNeutral = neutral + 1;
-    console.log('neutral after', updateNeutral);
-    setNeutral(updateNeutral);
-    setTotal(good + updateNeutral + bad);
-  };
-
-  const handleBadClick = () => {
-    const updateBad = bad + 1;
-    setBad(updateBad);
-    setTotal(good + neutral + updateBad);
+  const handleRandomAnectode = () => {
+    const randomIndex = Math.floor(Math.random() * anecdotes.length);
+    setSelected(randomIndex);
   };
 
   return (
     <div>
-      <h1>Give feedback </h1>
-      <Button onClick={handleGoodClick} text='good' />
-      <Button onClick={handleNeutralClick} text='neutral' />
-      <Button onClick={handleBadClick} text='bad' />
-      <h2>Statistics</h2>
-      {total === 0 && <p>No feedback given</p>}
-      {total > 0 && (
-        <>
-          <Statistics text='good' value={good} />
-          <Statistics text='neutral' value={neutral} />
-          <Statistics text='bad' value={bad} />
-          <Statistics text='all' value={total} />
-          <Statistics
-            text='average'
-            value={total === 0 ? 0 : ((good - bad) / total).toFixed(2)}
-          />
-          <Statistics
-            text='positive'
-            value={total === 0 ? 0 : ((good / total) * 100).toFixed(2) + '%'}
-          />
-        </>
-      )}
+      {anecdotes[selected]}
+      <div>
+        <button onClick={handleRandomAnectode}> next anecdote</button>
+      </div>
     </div>
   );
 };
