@@ -6,6 +6,11 @@ function App() {
   const [newName, setNewName] = useState('');
 
   const handleAddNewName = (person) => {
+    const alreadyExists = persons.some((p) => p.name === person.name);
+    if (alreadyExists) {
+      alert(` ${person.name} is already added to phonebook`);
+      return;
+    }
     setPersons(persons.concat(person));
   };
 
