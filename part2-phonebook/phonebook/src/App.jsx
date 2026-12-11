@@ -5,6 +5,7 @@ function App() {
 
   const [newName, setNewName] = useState('');
   const [newNumber, setNewNumber] = useState('');
+  const [search, setSearch] = useState('');
 
   const handleAddNewName = (person) => {
     const alreadyExists = persons.some((p) => p.name === person.name);
@@ -17,8 +18,15 @@ function App() {
 
   return (
     <div>
-      <div>debug: {newName}</div>
       <h2>Phonebook</h2>
+      <div>
+        <input
+          type='search'
+          placeholder='Search...'
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -45,11 +53,15 @@ function App() {
         </div>
       </form>
       <h2>Numbers</h2>
-      {persons.map((person, index) => (
-        <div key={index}>
-          {person.name} {person.number}
-        </div>
-      ))}
+      {persons
+        .filter((person) =>
+          person.name.toLowerCase().includes(search.toLowerCase()),
+        )
+        .map((person, index) => (
+          <div key={index}>
+            {person.name} {person.number}
+          </div>
+        ))}
     </div>
   );
 }
