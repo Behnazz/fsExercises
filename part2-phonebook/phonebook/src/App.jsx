@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import Search from './components/Search';
+import Numbers from './components/Numbers';
+import Name from './components/Name';
 
 function App() {
   const [persons, setPersons] = useState([{ name: 'Arto Hellas' }]);
 
-  const [newName, setNewName] = useState('');
-  const [newNumber, setNewNumber] = useState('');
   const [search, setSearch] = useState('');
 
   const handleAddNewName = (person) => {
@@ -15,53 +16,17 @@ function App() {
     }
     setPersons(persons.concat(person));
   };
-
   return (
     <div>
       <h2>Phonebook</h2>
       <div>
-        <input
-          type='search'
-          placeholder='Search...'
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          handleAddNewName({ name: newName, number: newNumber });
-          setNewName('');
-          setNewNumber('');
-        }}
-      >
-        <div>
-          name:
-          <input value={newName} onChange={(e) => setNewName(e.target.value)} />
-        </div>
+        <Search search={search} setSearch={setSearch} />
+        <h3>add a new</h3>
+        <Name handleAddNewName={handleAddNewName} />
 
-        <div>
-          {' '}
-          number:
-          <input
-            value={newNumber}
-            onChange={(e) => setNewNumber(e.target.value)}
-          />
-        </div>
-        <div>
-          <button type='submit'> add</button>
-        </div>
-      </form>
-      <h2>Numbers</h2>
-      {persons
-        .filter((person) =>
-          person.name.toLowerCase().includes(search.toLowerCase()),
-        )
-        .map((person, index) => (
-          <div key={index}>
-            {person.name} {person.number}
-          </div>
-        ))}
+        <h2>Numbers</h2>
+        <Numbers persons={persons} search={search} />
+      </div>
     </div>
   );
 }
