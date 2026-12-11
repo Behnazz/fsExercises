@@ -2,6 +2,7 @@ import Header from './components/Header.jsx';
 import Content from './components/Content.jsx';
 import Total from './components/Total.jsx';
 import courses from './components/Courses.jsx';
+import Note from './components/Note.jsx';
 
 const App = () => {
   return (
