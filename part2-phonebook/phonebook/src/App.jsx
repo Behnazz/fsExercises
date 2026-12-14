@@ -1,9 +1,16 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Search from './components/Search';
 import Numbers from './components/Numbers';
 import Name from './components/Name';
+import axios from 'axios';
 
 function App() {
+  useEffect(() => {
+    axios
+      .get('http://localhost:3001/persons')
+      .then((response) => setPersons(response.data));
+  }, []);
+
   const [persons, setPersons] = useState([{ name: 'Arto Hellas' }]);
 
   const [search, setSearch] = useState('');
